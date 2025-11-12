@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hannibal – interaktywna strona historyczna</title>
+  <style>
+    body {
+      font-family: "Georgia", serif;
+      background-color: #f8f5f0;
+      color: #222;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #7b3f00;
+      color: white;
+      text-align: center;
+      padding: 1.5em 0;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 2em auto;
+      background: white;
+      padding: 2em;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    }
+
+    h1, h2 {
+      color: #7b3f00;
+    }
+
+    img {
+      display: block;
+      margin: 1em auto;
+      max-width: 100%;
+      border-radius: 10px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.9em;
+      color: #666;
+      padding: 1em 0;
+    }
+
+    /* ====== ROZWIJANE SEKCJE ====== */
+    .collapsible {
+      background-color: #e8d6c3;
+      color: #222;
+      cursor: pointer;
+      padding: 10px;
+      width: 100%;
+      border: none;
+      text-align: left;
+      outline: none;
+      font-size: 1.1em;
+      border-radius: 8px;
+      margin-top: 10px;
+      transition: background-color 0.3s ease;
+    }
+
+    .collapsible:hover {
+      background-color: #d8c1a8;
+    }
+
+    .content {
+      padding: 0 18px;
+      display: none;
+      overflow: hidden;
+      background-color: #faf7f3;
+      border-left: 4px solid #7b3f00;
+      margin-bottom: 10px;
+    }
+
+    /* ====== OŚ CZASU ====== */
+    .timeline {
+      display: flex;
+      justify-content: space-between;
+      margin: 30px 0;
+      position: relative;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background-color: #7b3f00;
+      z-index: 0;
+    }
+
+    .year {
+      position: relative;
+      z-index: 1;
+      background: #fff;
+      padding: 8px 12px;
+      border: 2px solid #7b3f00;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .year:hover {
+      transform: scale(1.2);
+      background-color: #e8d6c3;
+    }
+
+    #year-info {
+      text-align: center;
+      margin-top: 1em;
+      font-style: italic;
+      color: #444;
+    }
+
+    /* ====== MAPA ====== */
+    iframe {
+      width: 100%;
+      height: 400px;
+      border: none;
+      border-radius: 10px;
+      margin-top: 1em;
+    }
+
+    .map-svg {
+      margin-top: 1.5em;
+      text-align: center;
+    }
+
+    svg {
+      max-width: 100%;
+    }
+
+    /* ====== QUIZ ====== */
+    #quiz {
+      margin-top: 2em;
+      background: #f0e5d8;
+      padding: 1.5em;
+      border-radius: 10px;
+    }
+
+    #quiz-buttons button {
+      margin: 5px;
+    }
+
+    #quiz-result {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    button {
+      background-color: #7b3f00;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #5e2f00;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Hannibal – wielki wódz Kartaginy</h1>
+  </header>
+
+  <main>
+    <img src="hannibal.jpg" alt="Portret Hannibala">
+
+    <p>
+      Hannibal Barkas (247–183 p.n.e.) był jednym z najwybitniejszych dowódców wojskowych starożytności.
+      Słynął z odwagi, sprytu i niezwykłych umiejętności strategicznych.
+   
+    </p>
+
+    <h2>Oś czasu życia Hannibala</h2>
+
+    <div class="timeline">
+      <div class="year" data-info="Narodziny Hannibala w Kartaginie.">247 p.n.e.</div>
+      <div class="year" data-info="Początek II wojny punickiej przeciw Rzymowi.">218 p.n.e.</div>
+      <div class="year" data-info="Bitwa pod Kannami – jedno z największych zwycięstw Hannibala.">216 p.n.e.</div>
+      <div class="year" data-info="Porażka pod Zamą z armią Scypiona Afrykańskiego.">202 p.n.e.</div>
+      <div class="year" data-info="Śmierć Hannibala na wygnaniu w Azji Mniejszej.">183 p.n.e.</div>
+    </div>
+
+    <p id="year-info">Kliknij rok, aby zobaczyć szczegóły...</p>
+
+    <h2>Mapa trasy przez Alpy</h2>
+    <p>Mapa przedstawia przybliżoną trasę przemarszu Hannibala z Kartaginy przez Hiszpanię i Alpy do Italii.</p>
+
+    <iframe 
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1741288.9497706582!2d4.965111191745087!3d44.49883588811266!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x478b10f2bcbcc6ab%3A0xb69e3a87c30122f6!2sAlpy!5e0!3m2!1spl!2spl!4v1731349293158!5m2!1spl!2spl" 
+      allowfullscreen="" 
+      loading="lazy">
+    </iframe>
+
+    <div class="map-svg">
+      <h3>Uproszczona ilustracja trasy (wersja offline)</h3>
+      <svg viewBox="0 0 400 150">
+        <path d="M 20 120 Q 120 40 220 90 T 380 60" stroke="#7b3f00" stroke-width="3" fill="none"/>
+        <circle cx="20" cy="120" r="5" fill="#7b3f00"/>
+        <text x="10" y="135" font-size="12">Kartagina</text>
+        <circle cx="220" cy="90" r="5" fill="#7b3f00"/>
+        <text x="190" y="80" font-size="12">Alpy</text>
+        <circle cx="380" cy="60" r="5" fill="#7b3f00"/>
+        <text x="360" y="50" font-size="12">Italia</text>
+      </svg>
+    </div>
+
+    <h2>Rozwiń, aby dowiedzieć się więcej</h2>
+
+    <button class="collapsible">Przeprawa przez Alpy</button>
+    <div class="content">
+      <p>
+        W 218 r. p.n.e. Hannibal dokonał legendarnej przeprawy przez Alpy, prowadząc 50 000 żołnierzy,
+        9 000 kawalerii i 37 słoni bojowych.
+      </p>
+    </div>
+
+    <button class="collapsible">Bitwa pod Kannami</button>
+    <div class="content">
+      <p>
+        W 216 r. p.n.e. Hannibal otoczył i rozgromił znacznie liczniejszą armię rzymską.
+      </p>
+    </div>
+
+    <button class="collapsible">Upadek Hannibala</button>
+    <div class="content">
+      <p>
+        Po klęsce pod Zamą Hannibal uciekł z Kartaginy i spędził resztę życia na wygnaniu.
+      </p>
+    </div>
+
+    <h2>Quiz: sprawdź swoją wiedzę!</h2>
+
+    <div id="quiz">
+      <p id="quiz-question"></p>
+      <div id="quiz-buttons"></div>
+      <p id="quiz-result"></p>
+    </div>
+    <p id="visit-counter" style="text-align:right; margin-top:10px; color:#666;"></p>
+  </main>
+
+  <footer>
+    &copy; 2025 Interaktywna strona historyczna o Hannibalu – autor: Piotr
+  </footer>
+    
+  <script>
+    // ====== OŚ CZASU ======
+    const years = document.querySelectorAll('.year');
+    const info = document.getElementById('year-info');
+
+    years.forEach(y => {
+      y.addEventListener('click', () => {
+        info.textContent = y.dataset.info;
+      });
+    });
+
+    // ====== ROZWIJANE SEKCJE ======
+    const collapsibles = document.querySelectorAll('.collapsible');
+    collapsibles.forEach(button => {
+      button.addEventListener('click', () => {
+        button.classList.toggle('active');
+        const content = button.nextElementSibling;
+        content.style.display = content.style.display === 'block' ? 'none' : 'block';
+      });
+    });
+
+    // ====== QUIZ WIELOPYTANIOWY ======
+    const quizQuestions = [
+      {
+        question: "Jakie zwierzęta towarzyszyły Hannibalowi podczas przeprawy przez Alpy?",
+        options: ["Tygrysy", "Słonie", "Lwy"],
+        answer: 1
+      },
+      {
+        question: "W której bitwie Hannibal odniósł jedno z największych zwycięstw?",
+        options: ["Bitwa pod Zamą", "Bitwa pod Kannami", "Bitwa nad Trebią"],
+        answer: 1
+      }
+    ];
+
+    let currentQuestion = 0;
+    const questionEl = document.getElementById("quiz-question");
+    const buttonsEl = document.getElementById("quiz-buttons");
+    const resultEl = document.getElementById("quiz-result");
+
+    function showQuestion() {
+      const q = quizQuestions[currentQuestion];
+      questionEl.textContent = q.question;
+      buttonsEl.innerHTML = "";
+      resultEl.textContent = "";
+      q.options.forEach((option, index) => {
+        const btn = document.createElement("button");
+        btn.textContent = option;
+        btn.onclick = () => checkAnswer(index);
+        buttonsEl.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(selectedIndex) {
+      const q = quizQuestions[currentQuestion];
+      if (selectedIndex === q.answer) {
+        resultEl.textContent = "✅ Poprawna odpowiedź!";
+        resultEl.style.color = "green";
+      } else {
+        resultEl.textContent = "❌ Nieprawidłowa odpowiedź.";
+        resultEl.style.color = "red";
+      }
+      setTimeout(() => {
+        currentQuestion++;
+        if (currentQuestion < quizQuestions.length) {
+          showQuestion();
+        } else {
+          questionEl.textContent = "Quiz zakończony! 🎉";
+          buttonsEl.innerHTML = "";
+        }
+      }, 1500);
+    }
+
+    showQuestion();
+    let visits = localStorage.getItem("hannibalVisits") || 0;
+  visits++;
+  localStorage.setItem("hannibalVisits", visits);
+
+  document.getElementById("visit-counter").textContent = 
+    `Odwiedziłeś tę stronę ${visits} razy.`;
+  </script>
+
+</body>
+</html>
